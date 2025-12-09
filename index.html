@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sallauddin Ayub | Vulnerability Assessment & Cybersecurity</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Sallauddin Ayub Beig — M.Tech Cybersecurity student with hands-on experience in vulnerability assessment, AI-powered VAPT tools, website vulnerability scanning, and secure web applications."
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1120;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(15, 23, 42, 0.96);
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+      --transition-fast: 0.18s ease-out;
+      --max-width: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 10px 0;
+      background: linear-gradient(to bottom,
+        rgba(2, 6, 23, 0.96),
+        rgba(2, 6, 23, 0.9),
+        transparent
+      );
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.9);
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 32px;
+      margin-top: 15px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #22d3ee, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 530px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip.accent {
+      border-color: rgba(34, 211, 238, 0.7);
+      background: rgba(8, 47, 73, 0.8);
+      color: #e0f2fe;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.95);
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: radial-gradient(circle at 0 0, #22d3ee, #0ea5e9, #0f172a);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong { color: var(--accent); }
+
+    .hero-right {
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-muted);
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      border: 2px solid rgba(34, 211, 238, 0.9);
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: radial-gradient(circle, #1f2937, #020617);
+      margin-bottom: 10px;
+    }
+
+    .hero-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 2px; }
+    .hero-role { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+    .hero-location { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .link-pill {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast), color var(--transition-fast);
+    }
+
+    .link-pill:hover {
+      border-color: rgba(34, 211, 238, 0.7);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+
+    .hero-stat {
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-stat-title {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .hero-stat-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    main section { margin-bottom: 40px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 12px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.7);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top left, rgba(34, 211, 238, 0.18), #020617);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .card-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 3px; }
+    .card-tagline { font-size: 0.8rem; color: var(--text-muted); }
+    .card-meta { font-size: 0.75rem; color: var(--text-muted); text-align: right; }
+
+    .card-body {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .card-footer {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-row,
+    .pill-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+
+    .pill,
+    .pill-tech {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .timeline {
+      border-left: 1px solid rgba(148, 163, 184, 0.4);
+      padding-left: 12px;
+      margin-top: 4px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 12px;
+      padding-left: 10px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -17px;
+      top: 3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .timeline-role { font-size: 0.87rem; font-weight: 500; }
+    .timeline-org { font-size: 0.8rem; color: var(--text-muted); }
+    .timeline-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 1px; }
+    .timeline-desc { font-size: 0.8rem; margin-top: 4px; }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .contact-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .contact-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .contact-chip {
+      border-radius: 999px;
+      padding: 4px 9px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 840px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-right { order: -1; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .contact-card { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>Ayub • Portfolio</span>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="chip accent">M.Tech in Cybersecurity • REVA University</p>
+        <h1>
+          Hi, I'm <span class="hero-highlight">Sallauddin&nbsp;Ayub Beig</span><br />
+          Vulnerability Assessment & Cybersecurity Enthusiast
+        </h1>
+        <p class="hero-subtitle">
+          Computer Science graduate and M.Tech Cybersecurity student with a strong foundation
+          in <strong>vulnerability assessment, threat detection, and security automation</strong>.
+          I build security tools using Python and web technologies to identify weaknesses and
+          improve the security posture of systems.
+        </p>
+        <div class="hero-tags">
+          <span class="chip">Vulnerability Assessment</span>
+          <span class="chip">Python Security Tools</span>
+          <span class="chip">Azure & Cloud Security</span>
+          <span class="chip">Web Security</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary"> View Projects → </a>
+          <a href="#contact" class="btn btn-secondary"> Contact Me </a>
+        </div>
+        <p class="hero-meta">
+          Currently pursuing <strong>M.Tech in Cybersecurity (2024–2026)</strong> at
+          REVA Academy for Corporate Excellence, building tools like an
+          <strong>AI-powered VAPT Tool</strong>, <strong>Website Vulnerability Scanner</strong>,
+          and <strong>Password Strength Checker</strong>.
+        </p>
+      </div>
+
+      <aside class="hero-right" aria-label="Profile summary">
+        <div class="hero-badge">Open to Cybersecurity Internships & Roles</div>
+        <div class="hero-avatar">SA</div>
+        <div class="hero-name">Sallauddin Ayub Beig</div>
+        <div class="hero-role">Vulnerability Assessment • Python • Cloud Fundamentals</div>
+        <div class="hero-location">Bengaluru, India • IST (UTC+5:30)</div>
+
+        <div class="hero-links">
+          <a class="link-pill" href="mailto:sallauddinayub4579@gmail.com">
+            ✉️ Email
+          </a>
+          <a class="link-pill" href="tel:+918088927703">
+            📞 +91 80889 27703
+          </a>
+          <a class="link-pill" href="https://www.linkedin.com/in/sallauddin-ayub" target="_blank" rel="noopener">
+            🔗 LinkedIn
+          </a>
+          <a class="link-pill" href="https://github.com/sallauddinayub" target="_blank" rel="noopener">
+            💻 GitHub
+          </a>
+          <!-- Replace # with hosted resume link when uploaded -->
+          <a
+  class="link-pill"
+  href="https://drive.google.com/uc?export=download&id=1yGIU6CX9UPEsrIhsbvIGwONiviQ7hnRZ"
+  target="_blank"
+  rel="noopener"
+>
+  📄 Download Resume (PDF)
+</a>
+
+
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-title">Experience</div>
+            <div class="hero-stat-value">2 Internships</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-title">Key Projects</div>
+            <div class="hero-stat-value">8+ Security Tools</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-title">Certifications</div>
+            <div class="hero-stat-value">10+ Global</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-header">
+          <h2 class="section-title">About</h2>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <p>
+              As a Computer Science graduate with a strong interest in
+              <strong>cybersecurity, vulnerability assessment, and threat detection</strong>,
+              I focus on building practical tools that help identify and mitigate security risks.
+              I have hands-on experience with Python-based automation, web security analysis,
+              and cloud fundamentals.
+            </p>
+            <p style="margin-top: 6px;">
+              My work includes developing an
+              <strong>AI-Powered Automated VAPT Tool</strong>,
+              a <strong>Website Vulnerability Scanner</strong>,
+              a <strong>Password Strength Checker</strong>, and
+              other applications that demonstrate my ability to analyze system behavior,
+              detect anomalies, and communicate findings clearly using dashboards and reports.
+            </p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Vulnerability Assessment & Basic Pentesting</span>
+            <span class="pill">Azure & Cloud Security Fundamentals</span>
+            <span class="pill">Python Automation</span>
+            <span class="pill">Web & Network Security</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="section-header">
+          <h2 class="section-title">Skills & Tools</h2>
+          <p class="section-subtitle">What I work with day-to-day</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Networking & Security</div>
+                <div class="card-tagline">Fundamentals & Monitoring</div>
+              </div>
+            </div>
+            <div class="pill-stack">
+              <span class="pill-tech">TCP/IP, OSI Model</span>
+              <span class="pill-tech">DHCP, DNS, ARP</span>
+              <span class="pill-tech">Firewall, VPN, Proxy</span>
+              <span class="pill-tech">Load Balancers</span>
+              <span class="pill-tech">Network Security Monitoring</span>
+              <span class="pill-tech">IDS / IPS</span>
+              <span class="pill-tech">Vulnerability Assessment</span>
+              <span class="pill-tech">Threat Modeling (STRIDE)</span>
+              <span class="pill-tech">MITRE ATT&CK Mapping</span>
+              <span class="pill-tech">ISO 27001 (Basics)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Cloud & Cybersecurity Tools</div>
+                <div class="card-tagline">Azure & VAPT Ecosystem</div>
+              </div>
+            </div>
+            <div class="pill-stack">
+              <span class="pill-tech">Microsoft Azure</span>
+              <span class="pill-tech">VNet, Subnetting, NSG</span>
+              <span class="pill-tech">Azure VM, Bastion</span>
+              <span class="pill-tech">IAM, RBAC, Policies</span>
+              <span class="pill-tech">Azure Monitor & Alerts</span>
+              <span class="pill-tech">Nmap</span>
+              <span class="pill-tech">Metasploit</span>
+              <span class="pill-tech">Burp Suite</span>
+              <span class="pill-tech">Nessus</span>
+              <span class="pill-tech">Suricata</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Programming & Scripting</div>
+                <div class="card-tagline">Backend, Scripting & Data</div>
+              </div>
+            </div>
+            <div class="pill-stack">
+              <span class="pill-tech">Python</span>
+              <span class="pill-tech">Bash</span>
+              <span class="pill-tech">PowerShell</span>
+              <span class="pill-tech">SQL</span>
+              <span class="pill-tech">HTML, CSS, JS (Basic)</span>
+              <span class="pill-tech">Flask</span>
+              <span class="pill-tech">Pandas</span>
+              <span class="pill-tech">Scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Analytics & Tooling</div>
+                <div class="card-tagline">Dashboards & Dev Tools</div>
+              </div>
+            </div>
+            <div class="pill-stack">
+              <span class="pill-tech">Power BI (Dashboards)</span>
+              <span class="pill-tech">Excel & Data Visualization</span>
+              <span class="pill-tech">VS Code</span>
+              <span class="pill-tech">Eclipse</span>
+              <span class="pill-tech">Jupyter Notebook</span>
+              <span class="pill-tech">Docker</span>
+              <span class="pill-tech">Cisco Packet Tracer</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <div class="section-header">
+          <h2 class="section-title">Professional Experience</h2>
+          <p class="section-subtitle">Internships & practical exposure</p>
+        </div>
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">AI & ML Intern</div>
+              <div class="timeline-org">Inflow Technologies</div>
+              <div class="timeline-meta">09/2023 – 01/2024</div>
+              <div class="timeline-desc">
+                • Developed and implemented a <strong>Random Forest</strong> model to detect fraudulent
+                credit card transactions.<br />
+                • Analyzed large datasets to identify patterns and features indicative of fraud.<br />
+                • Performed data preprocessing, feature selection, and model tuning to improve
+                detection accuracy.
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">Front End Intern</div>
+              <div class="timeline-org">IBM Skill Build Program</div>
+              <div class="timeline-meta">12/2022 – 01/2023</div>
+              <div class="timeline-desc">
+                • Completed a two-week intensive virtual internship on Emerging Technologies with a
+                focus on front-end development.<br />
+                • Gained hands-on experience in <strong>HTML, CSS, and JavaScript</strong> by building a
+                responsive Temperature Converter web application.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-header">
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">Security tools, automation, and web apps</p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- AI-powered VAPT Tool -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">AI-Powered Automated VAPT Tool</h3>
+                <p class="card-tagline">
+                  ML-based vulnerability risk scoring & PDF reporting.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div>Python • ML • Pandas</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Developed an automated VAPT tool that analyzes scan data and predicts risk levels
+              using a <strong>Random Forest</strong> model. Provides visual analytics and
+              one-click, color-coded PDF reports to streamline security assessments.
+              <ul class="card-list">
+                <li>CSV upload, validation, ML-based scoring, and visual charts.</li>
+                <li>Professional PDF reports with risk summaries and remediation advice.</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">Python</span>
+                <span class="pill-tech">Pandas</span>
+                <span class="pill-tech">Scikit-learn</span>
+                <span class="pill-tech">FPDF</span>
+              </div>
+              <div class="card-footer-text">
+                Google Colab-based workflow
+              </div>
+            </div>
+          </article>
+
+          <!-- Website Vulnerability Scanner -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Website Vulnerability Scanner</h3>
+                <p class="card-tagline">
+                  Web-based tool for HTTP, SSL, and WHOIS security checks.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div>Flask • HTML/CSS/JS</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Built a Flask web application that analyzes HTTP headers, SSL certificate
+              details, and WHOIS information to identify potential misconfigurations
+              and weak indicators in websites.
+              <ul class="card-list">
+                <li>Uses <strong>requests, socket, ssl, whois</strong> libraries with a responsive UI.</li>
+                <li>Provides real-time scan results to increase web security awareness.</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">Python</span>
+                <span class="pill-tech">Flask</span>
+                <span class="pill-tech">Requests</span>
+                <span class="pill-tech">WHOIS / SSL</span>
+              </div>
+              <div class="card-footer-text">
+                Deployed as a local web tool
+              </div>
+            </div>
+          </article>
+
+          <!-- Password Strength Checker -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Password Strength Checker</h3>
+                <p class="card-tagline">
+                  Real-time password evaluation and entropy feedback.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div>Security Awareness</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Designed a user-friendly web app that evaluates password strength, detects
+              weak or commonly used passwords, and encourages secure password creation
+              through real-time feedback and entropy calculation.
+              <ul class="card-list">
+                <li>Client-side validation for speed and privacy.</li>
+                <li>Educates users on strong password practices.</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">HTML</span>
+                <span class="pill-tech">CSS</span>
+                <span class="pill-tech">JavaScript</span>
+                <span class="pill-tech">Python (logic)</span>
+              </div>
+              <div class="card-footer-text">
+                Frontend-focused security tool
+              </div>
+            </div>
+          </article>
+
+          <!-- Keylogger with GUI -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Keylogger with GUI</h3>
+                <p class="card-tagline">
+                  Tkinter-based keystroke monitoring for security research.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div>Python • Tkinter • Pynput</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Implemented a GUI-based keylogger using Python’s Tkinter and Pynput libraries,
+              demonstrating how user activity can be monitored and why endpoint protection
+              and user awareness are critical.
+              <ul class="card-list">
+                <li>Start/stop logging and real-time display of captured input.</li>
+                <li>Multithreading for smooth, non-blocking logging.</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">Python</span>
+                <span class="pill-tech">Tkinter</span>
+                <span class="pill-tech">Pynput</span>
+                <span class="pill-tech">Threading</span>
+              </div>
+              <div class="card-footer-text">
+                Built for educational/demo use
+              </div>
+            </div>
+          </article>
+
+          <!-- Farm Management System -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Farm Management System</h3>
+                <p class="card-tagline">
+                  Web app to streamline farm operations and records.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div>Academic Project</div>
+              </div>
+            </div>
+            <div class="card-body">
+              Developed a full-stack web application to manage farm data, including crop
+              schedules, livestock tracking, and resource allocation, improving productivity
+              and record-keeping.
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">HTML</span>
+                <span class="pill-tech">CSS</span>
+                <span class="pill-tech">PHP</span>
+                <span class="pill-tech">MySQL</span>
+              </div>
+              <div class="card-footer-text">
+                CRUD-based management system
+              </div>
+            </div>
+          </article>
+
+          <!-- LLM Vulnerability Report Generator (GitHub) -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">LLM Vulnerability Report Generator</h3>
+                <p class="card-tagline">
+                  Uses LLMs to convert raw scan output into human-readable reports.
+                </p>
+              </div>
+              <div class="card-meta">
+                <div>Open Source</div>
+              </div>
+            </div>
+            <div class="card-body">
+              GitHub project that takes vulnerability scan results and generates structured,
+              prioritized security reports with remediation suggestions using Large Language Models,
+              reducing manual documentation effort for security analysts.
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">Python</span>
+                <span class="pill-tech">LLM APIs</span>
+                <span class="pill-tech">Security Automation</span>
+              </div>
+              <div class="card-footer-text">
+                <a
+                  href="https://github.com/sallauddinayub/llm-vuln-report-generator"
+                  target="_blank"
+                  rel="noopener"
+                  style="text-decoration: underline; font-size: 0.78rem;"
+                >
+                  View on GitHub →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- More on GitHub -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">More Security & Cloud Projects</h3>
+                <p class="card-tagline">
+                  Additional experiments in cloud, security, and automation.
+                </p>
+              </div>
+            </div>
+            <div class="card-body">
+              I regularly explore new tools and ideas, including:
+              <ul class="card-list">
+                <li>Small security utilities and concept demos in Python.</li>
+                <li>Cloud security experiments on Azure fundamentals.</li>
+                <li>Practice labs on networking, security monitoring, and VAPT basics.</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="pill-stack">
+                <span class="pill-tech">Git & GitHub</span>
+                <span class="pill-tech">Security Labs</span>
+              </div>
+              <div class="card-footer-text">
+                <a
+                  href="https://github.com/sallauddinayub"
+                  target="_blank"
+                  rel="noopener"
+                  style="text-decoration: underline; font-size: 0.78rem;"
+                >
+                  Explore GitHub →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education">
+        <div class="section-header">
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">Master of Technology in Cybersecurity</div>
+              <div class="timeline-org">REVA University, REVA Academy for Corporate Excellence</div>
+              <div class="timeline-meta">2024 – 2026 • Bengaluru, India</div>
+              <div class="timeline-desc">
+                Focus areas: Network security, vulnerability assessment, threat detection,
+                and security automation. Building advanced tools like AI-powered VAPT
+                and web vulnerability scanners.
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">Bachelor of Computer Science & Engineering</div>
+              <div class="timeline-org">SJC Institute of Technology</div>
+              <div class="timeline-meta">2020 – 2024 • CGPA: 8.67 • Chikkaballapura, India</div>
+              <div class="timeline-desc">
+                Strong foundation in computer science, networking, and programming,
+                with projects in web development and system design.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLICATIONS -->
+      <section id="publications">
+        <div class="section-header">
+          <h2 class="section-title">Publication</h2>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <strong>An IoT-Based Parking System to Prevent Unauthorized Vehicles</strong>
+            <p style="margin-top: 4px; font-size: 0.86rem;">
+              Research paper focused on enhancing parking security using IoT-based sensors
+              and real-time monitoring to restrict unauthorized vehicle access.
+              Designed a smart parking prototype integrating RFID, sensors, and cloud-based
+              data handling for efficient access control.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section id="certifications">
+        <div class="section-header">
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-subtitle">Validating my skills</p>
+        </div>
+        <div class="card">
+          <div class="pill-row">
+            <span class="pill">CEH v13 — EC-Council</span>
+            <span class="pill">ISO/IEC 27001:2022 Information Security (Skill Front)</span>
+            <span class="pill">Microsoft Certified: Azure AI Fundamentals</span>
+            <span class="pill">AWS Academy Cloud Foundation</span>
+            <span class="pill">HackerRank SQL Certification</span>
+            <span class="pill">Cisco Networking Academy – Cybersecurity Intro</span>
+            <span class="pill">Cisco Networking Academy – Networking Basics</span>
+            <span class="pill">Python 101 for Data Science — IBM Developer Skills Network</span>
+            <span class="pill">Infosys Web Fundamentals (HTML, CSS, JS)</span>
+            <span class="pill">Infosys Python Fundamentals</span>
+            <span class="pill">Coursera – Foundations of Cybersecurity</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-header">
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">Let’s collaborate on cybersecurity & cloud security</p>
+        </div>
+        <div class="card contact-card">
+          <div>
+            <div class="card-title">Get in touch</div>
+            <div class="card-body">
+              I’m open to <strong>cybersecurity internships, junior roles, and research collaborations</strong>
+              in vulnerability assessment, cloud security, and security automation.
+            </div>
+            <div class="contact-chip-row">
+              <span class="contact-chip">
+                Email: <strong>sallauddinayub4579@gmail.com</strong>
+              </span>
+              <span class="contact-chip">
+                Phone: <strong>+91 80889 27703</strong>
+              </span>
+              <span class="contact-chip">
+                LinkedIn: <strong>/in/sallauddin-ayub</strong>
+              </span>
+              <span class="contact-chip">
+                GitHub: <strong>/sallauddinayub</strong>
+              </span>
+            </div>
+            <p class="contact-note">
+              Prefer email or LinkedIn for opportunities, collaborations, or mentorship.
+            </p>
+          </div>
+          <div>
+            <button
+              class="btn btn-primary"
+              style="width: 100%; justify-content: center;"
+              onclick="window.location.href='mailto:sallauddinayub4579@gmail.com?subject=Opportunity%20for%20Sallauddin%20Ayub%20(Beig)';"
+            >
+              ✉️ Email Me →
+            </button>
+            <p class="contact-note">
+              I usually respond within a reasonable time and look forward to connecting.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Sallauddin Ayub Beig. All rights reserved.</div>
+      <div class="footer-links">
+        <span class="footer-pill">Built with HTML & CSS</span>
+        <span class="footer-pill">Host on GitHub Pages / Netlify</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
